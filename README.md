@@ -1,20 +1,34 @@
-# Hello application
+<p align="center">
+  <a href="https://smisla.net/"><img src=".github/studio/banner.svg" width="100%" alt="Solo VPS Demo · Из GitHub в Coolify"></a>
+</p>
 
-A small application for exercising GitHub Actions → GHCR → Coolify.
+<p align="center">
+  <a href="https://smisla.net/">Проект студии смысла.нет</a><br>
+  <strong>Русский</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-Run locally with `python app.py`; open `http://localhost:8080`.
-Run tests with `python -m unittest discover -s . -p 'test_*.py'`.
-Install `requirements-dev.txt` in a local virtual environment to run Ruff lint and format checks.
+<p align="center">
+  <a href="PROJECT-GUIDE.md">📖&nbsp;Подробности</a> &nbsp;·&nbsp; <a href="LICENSE">⚖️&nbsp;Лицензия</a>
+</p>
 
-The first push to `main` runs tests, lint/format checks, builds an image, publishes it to GHCR and verifies its digest. Deployment remains disabled until the **repository variable** `SOLO_VPS_DEPLOY_ENABLED` is `true`.
+# Solo VPS Demo
 
-Follow Solo VPS's **First application** guide for the initial image, registry access, Coolify Docker Image resource, domain/TLS and production environment settings. Once the first immutable image is healthy and credentials are configured, enable CD and push the next change.
+Небольшое приложение для проверки пути от GitHub Actions через GHCR до Coolify.
 
-Set the non-secret runtime variable `APP_MESSAGE` in Coolify and redeploy to see it at `/`. Change `APP_VERSION` in `app.py` to demonstrate a new release. `/healthz` is the health endpoint. This teaching app has no database; adapt tests, lint commands, health checks and the migration hook for your real application.
+## 🧭 С чего начать
 
-Never commit tokens, deployment keys or production `.env` files. Failed container releases can roll back the previous image; this does not undo database migrations or application data. A deployment with unknown status stops for inspection instead of starting an overlapping rollback.
+Запусти локальные тесты приложения. Затем проследи, как проверенный образ попадает в реестр и откуда Coolify забирает его для выпуска.
 
-## License
+## 🗂️ Что внутри
 
-You may install, run and privately modify the author’s work for personal, noncommercial use. Keep the credits. Sharing copies, operating a service for others or using it for business requires separate written permission. See [LICENSE](LICENSE) for scope and exceptions. The personal deployment exercise in the Solo VPS tutorial is allowed.
-Earlier Solo VPS material remains available under [Apache-2.0](LICENSES/Apache-2.0.txt).
+- [`app.py`](app.py) · Приложение
+- [`test_app.py`](test_app.py) · Тесты приложения
+- [`.github/workflows/app.yml`](.github/workflows/app.yml) · Сборка и выпуск
+
+## ✅ Проверка на компьютере
+
+Из корня проекта, в отдельном окружении с зависимостями проекта.
+
+~~~bash
+python -m unittest discover -s . -p 'test_*.py'
+~~~
